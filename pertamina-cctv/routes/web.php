@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\MapDataController;
 
 Route::view('/', 'welcome');
 
@@ -26,6 +27,13 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
 // User group
 Route::middleware(['auth', 'verified', 'role:user'])->prefix('user')->name('user.')->group(function () {
     Route::view('/dashboard', 'livewire.User.Dashboard')->name('dashboard');
+    Route::get('/maps', \App\Livewire\User\Maps::class)->name('maps');
+});
+
+// Map data APIs
+Route::middleware(['auth', 'verified'])->prefix('api/map')->group(function () {
+    Route::get('/buildings', [MapDataController::class, 'buildings']);
+    Route::get('/buildings/{building}/cctvs', [MapDataController::class, 'buildingCctvs']);
 });
 
 require __DIR__.'/auth.php';
