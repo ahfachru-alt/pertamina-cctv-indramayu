@@ -24,8 +24,11 @@
                 </div>
             </div>
         </div>
-        <div class="mt-8">
-            <a href="#" class="rounded-lg bg-emerald-600 px-4 py-2 text-white shadow hover:bg-emerald-700">Unduh Excel</a>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a href="{{ route('admin.exports.users') }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-white shadow hover:bg-emerald-700">Unduh Users</a>
+            <a href="{{ route('admin.exports.buildings') }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-white shadow hover:bg-emerald-700">Unduh Buildings</a>
+            <a href="{{ route('admin.exports.rooms') }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-white shadow hover:bg-emerald-700">Unduh Rooms</a>
+            <a href="{{ route('admin.exports.cctvs') }}" class="rounded-lg bg-emerald-600 px-4 py-2 text-white shadow hover:bg-emerald-700">Unduh CCTVs</a>
         </div>
     </div>
 </x-app-layout>

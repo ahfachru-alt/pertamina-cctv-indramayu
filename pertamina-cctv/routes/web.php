@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ExportController;
 
 Route::view('/', 'welcome');
 
@@ -16,6 +17,10 @@ Route::view('profile', 'profile')
 // Admin group
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::view('/dashboard', 'livewire.Admin.Dashboard')->name('dashboard');
+    Route::get('/exports/users', [ExportController::class, 'users'])->name('exports.users');
+    Route::get('/exports/buildings', [ExportController::class, 'buildings'])->name('exports.buildings');
+    Route::get('/exports/rooms', [ExportController::class, 'rooms'])->name('exports.rooms');
+    Route::get('/exports/cctvs', [ExportController::class, 'cctvs'])->name('exports.cctvs');
 });
 
 // User group
