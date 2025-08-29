@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme system */
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not(.force-light) { color-scheme: dark; }
+}
